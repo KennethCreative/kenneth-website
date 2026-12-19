@@ -12,7 +12,7 @@ hero:
   actions:
     - theme: brand
       text: 开始阅读
-      link: /posts/hello
+      link: /posts/index
     - theme: alt
       text: 在 GitHub 查看
       link: https://github.com/KennethCreative/kenneth-website

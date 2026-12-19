@@ -13,9 +13,9 @@
  * - 已下载过的图片会跳过（幂等，可重复运行）
  */
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs'
-import { dirname, join, basename, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync} from 'node:fs'
+import {dirname, join, basename, relative} from 'node:path'
+import {fileURLToPath} from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const docsDir = join(root, 'docs')
