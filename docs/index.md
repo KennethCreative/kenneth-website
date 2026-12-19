@@ -7,7 +7,7 @@ hero:
   text: "记录 · 沉淀 · 分享"
   tagline: 一名开发者的学习笔记与作品集
   image:
-    src: /public/avatar.png
+    src: /avatar.png
     alt: avatar
   actions:
     - theme: brand
@@ -25,4 +25,3 @@ features:
   - title: 💡 随想
     details: 读书、效率与生活碎思
 ---
-

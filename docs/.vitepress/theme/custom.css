@@ -36,6 +36,10 @@
 .vp-doc h2 {
     font-size: 26px;
     line-height: 38px;
+    /* 去掉 VitePress 默认的顶部边框，避免与 markdown 里的 --- 分割线重复出现双线 */
+    border-top: none;
+    padding-top: 0;
+    margin-top: 32px;
 }
 
 .vp-doc h3 {

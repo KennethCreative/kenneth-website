@@ -29,7 +29,7 @@ export default defineConfig({
         ],
         // 本地搜索，零外部依赖、构建时生成索引
         search: {provider: 'local'},
-        outline: {level: [2, 3]},      // 右侧大纲显示到 h2~h3
+        outline: {level: [1, 3]},      // 右侧大纲显示到 h1~h3（h1 作为一级目录，h2 作为其子项）
         lastUpdated: {text: '最后更新'},
         editLink: {
             pattern: 'https://github.com/KennethCreative/kenneth-website/edit/main/docs/:path',
