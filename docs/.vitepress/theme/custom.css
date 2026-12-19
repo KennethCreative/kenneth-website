@@ -55,6 +55,7 @@
 
 /* 「开始阅读」按钮：蓝紫渐变 */
 .VPButton.brand {
+    border: none;
     background-image: linear-gradient(135deg, #43cbff 0%, #7c3aed 55%, #9708cc 100%);
 }
 
