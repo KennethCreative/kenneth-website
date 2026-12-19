@@ -3,7 +3,7 @@ import {defineConfig} from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
     lang: 'zh-CN',
-    title: '我的技术小站',
+    title: 'Kenneth 的技术小站',
     description: '记录 · 沉淀 · 分享',
     // ⚠️ 部署到 GitHub Pages 项目站点时，base 必须是 '/仓库名/'
     // 若用「用户名.github.io」仓库（用户站点），则写 '/'
@@ -18,20 +18,34 @@ export default defineConfig({
         logo: '/logo.svg',
         nav: [
             {text: '首页', link: '/'},
-            {text: '笔记', link: '/posts/hello'},
-            // {text: '作品', link: '/projects/'},
-            // {text: '关于', link: '/about'},
+            {text: '笔记', link: '/posts/index'},
+            {text: '作品', link: '/projects/index'},
+            {text: '关于', link: '/about/index'}, // 不显示 sidebar
         ],
-        sidebar: [
-            {
-                text: 'Python',
-                items: [
-                    // {text: '你好，世界', link: '/posts/hello'},
-                    {text: 'Python 基础篇', link: '/posts/python/Python 基础篇'},
-                    {text: 'Python 进阶篇', link: '/posts/python/Python 进阶篇'},
-                ],
-            },
-        ],
+        // 按路径前缀分组：不同栏目只显示各自的侧边栏
+        sidebar: {
+            // 「笔记」栏目：/posts/** 下的页面显示这一组
+            '/posts/': [
+                {
+                    text: 'Python',
+                    items: [
+                        {text: 'Python 基础篇', link: '/posts/python/Python 基础篇'},
+                        {text: 'Python 进阶篇', link: '/posts/python/Python 进阶篇'},
+                    ],
+                },
+            ],
+            // 「作品」栏目：/projects/** 下的页面显示这一组
+            '/projects/': [
+                {
+                    text: '作品集',
+                    items: [
+                        {text: '作品集1', link: '/projects/projects1'},
+                        {text: '作品集2', link: '/projects/projects2'},
+                    ],
+                },
+            ],
+            // 「关于」栏目不在此配置，因此 /about/** 不显示侧边栏
+        },
         // 本地搜索，零外部依赖、构建时生成索引
         search: {
             provider: 'local',

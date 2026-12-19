@@ -125,7 +125,7 @@ if __name__ == "__main__":
 ---
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2025/png/22737698/1760190493596-93f24d25-3ab1-4f72-b7d7-fecb3b6a7679.png)
+![](./images/1760190493596-93f24d25-3ab1-4f72-b7d7-fecb3b6a7679.png)
 
 ---
 
@@ -442,7 +442,7 @@ except ZeroDivisionError:
 运行上述代码，会出现以下结果。
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2025/png/22737698/1761835413754-c5fd07c9-12cc-4ab4-87f7-fe7e1b8ef07c.png)
+![](./images/1761835413754-c5fd07c9-12cc-4ab4-87f7-fe7e1b8ef07c.png)
 
 :::info
 💡提示：上述代码中 `raise` 语句的作用是<font style="color:#DF2A3F;">重新抛出当前异常</font>，在 `except` 块中捕获了
@@ -534,7 +534,7 @@ print(list(squared))  # 输出: [1, 4, 9]
 下面是该函数的工作原理。
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2025/png/22737698/1762692976002-5a90fcc5-68f4-427a-88a0-9df9cf2b0b92.png)
+![](./images/1762692976002-5a90fcc5-68f4-427a-88a0-9df9cf2b0b92.png)
 
 ---
 
@@ -565,7 +565,7 @@ print(product)  # 输出: 6
 下面是该函数的工作原理。
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2025/png/22737698/1762693428158-7036d200-b152-4959-82b5-edb1716b3cfb.png)
+![](./images/1762693428158-7036d200-b152-4959-82b5-edb1716b3cfb.png)
 
 ---
 
@@ -935,7 +935,7 @@ sys.exit(0)
 在终端执行命令，可以查看命令行参数。
 
 <!-- 这是一张图片，ocr 内容为： -->
-![](https://cdn.nlark.com/yuque/0/2025/png/22737698/1762701356973-89f4dacd-e3dc-42ce-9cd5-1af1280ce80a.png)
+![](./images/1762701356973-89f4dacd-e3dc-42ce-9cd5-1af1280ce80a.png)
 
 ---
 

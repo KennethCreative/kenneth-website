@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: "我的技术小站"
+  name: "代码构建世界"
   text: "记录 · 沉淀 · 分享"
   tagline: 一名开发者的学习笔记与作品集
   image:
