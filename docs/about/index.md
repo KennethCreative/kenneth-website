@@ -1,8 +1,8 @@
 ---
-title: 你好，世界
-date: 2026-12-19
-description: 我的第一篇文章
-tags: [ 随笔 ]
+title: 关于我
+description: 你好，我是 Kenneth，一名全栈开发者与技术爱好者
+pageClass: about-page
+aside: false
 ---
 
 <AboutMe />

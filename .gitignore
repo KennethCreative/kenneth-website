@@ -23,3 +23,7 @@ yarn-error.log*
 # 环境变量
 .env
 .env.*
+
+
+# 其他
+项目设计/
