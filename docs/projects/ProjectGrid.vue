@@ -1,5 +1,6 @@
 <script setup>
 defineProps({
+  // 项目分组，personal 或 team
   group: {type: String, required: true},
 })
 

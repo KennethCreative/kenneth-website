@@ -8,10 +8,10 @@ const mottos = [
 ]
 
 const skills = [
-  {label: '前端', tags: ['Vue 3', 'React', 'TypeScript', 'Vite']},
-  {label: '后端', tags: ['Node.js', 'Go', 'Python']},
+  {label: '前端', tags: ['Vue.js', 'React', 'TypeScript', 'Vite']},
+  {label: '后端', tags: ['Java', 'Python', 'Node.js']},
   {label: '基础设施', tags: ['Docker', 'Kubernetes', 'Cloudflare']},
-  {label: '其他', tags: ['Rust', 'SQLite', '一点点设计']},
+  {label: '其他', tags: ['MySQL', 'Redis', 'MongoDB', '一点点设计']},
 ]
 
 const socials = [
@@ -40,7 +40,12 @@ const socials = [
 ]
 
 const contacts = [
-  {label: '邮箱', value: '2772645119@qq.com', href: 'mailto:2772645119@qq.com', note: '欢迎就技术、合作或任何有趣的事来信'},
+  {
+    label: '邮箱',
+    value: '2772645119@qq.com',
+    href: 'mailto:2772645119@qq.com',
+    note: '欢迎就技术、合作或任何有趣的事来信'
+  },
   {label: '微信', value: '19113276204', note: '备注「技术小站」，方便通过'},
 ]
 
@@ -61,7 +66,7 @@ function handleSocialClick(s, e) {
         我是一名全栈开发者，也是个停不下来的技术爱好者。相信代码不只是功能，更是理解世界、表达创造的一种方式——所以既享受把复杂问题拆解成优雅方案的时刻，也着迷于把一个模糊的想法亲手变成可用的产品。
       </p>
       <p class="about-intro">
-        工作之外，我热爱生活里那些具体的小事：一杯手冲、一次夜跑、一段旅行。持续学习、乐于分享，期待与同样对技术抱有热情的个人和团队相遇，一起折腾点有意思的东西。
+        工作之外，我热爱生活里那些具体的小事：一杯咖啡、一次夜跑、一段旅行。持续学习、乐于分享，期待与同样对技术抱有热情的个人和团队相遇，一起折腾点有意思的东西。
       </p>
 
       <div class="motto-list">
@@ -95,14 +100,16 @@ function handleSocialClick(s, e) {
     <div class="about-right">
       <img class="about-illustration" :src="withBase('/about-illustration.png')" alt="开发者工作场景插画"/>
 
-      <h2 class="section-title">联系我</h2>
-      <div class="contact-list">
-        <a v-for="c in contacts" :key="c.label" class="contact-item" :href="c.href"
-           :target="c.href ? '_blank' : undefined" rel="noopener noreferrer">
-          <span class="contact-label">{{ c.label }}</span>
-          <span class="contact-value">{{ c.value }}</span>
-          <span class="contact-note">{{ c.note }}</span>
-        </a>
+      <div class="contact-block">
+        <h2 class="section-title">联系我</h2>
+        <div class="contact-list">
+          <a v-for="c in contacts" :key="c.label" class="contact-item" :href="c.href"
+             :target="c.href ? '_blank' : undefined" rel="noopener noreferrer">
+            <span class="contact-label">{{ c.label }}</span>
+            <span class="contact-value">{{ c.value }}</span>
+            <span class="contact-note">{{ c.note }}</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -113,13 +120,23 @@ function handleSocialClick(s, e) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
   width: 100%;
   max-width: 1280px;
 }
 
+.about-left {
+  /* outline: 1px solid red; */
+}
+
 .about-right {
   min-width: 0;
+  /* outline: 1px solid red; */
+
+  /* 这里我希望图片和「联系我」纵轴方向两段对齐 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 @media (max-width: 960px) {
