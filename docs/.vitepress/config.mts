@@ -104,9 +104,5 @@ export default defineConfig({
                 ariaLabel: 'CSDN',
             },
         ],
-        footer: {
-            message: '一个热爱编程也热爱生活的技术小站，记录构建、分享思考。',
-            copyright: '© 2026 Kenneth · Built with VitePress & ☕',
-        },
     },
 })
