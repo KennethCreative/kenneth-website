@@ -1,8 +1,9 @@
 ---
-layout: page
-title: Kenneth 的技术小站
-description: 在代码与创造之间，持续构建
-pageClass: home-page
+title: 首页
+head:
+  - - meta
+    - http-equiv: refresh
+      content: "0;url=/home/"
 ---
 
-<HomePage />
+<p>正在跳转到 <a href="/home/">首页</a>…</p>

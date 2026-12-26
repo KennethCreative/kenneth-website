@@ -1,0 +1,34 @@
+/* =========================================================
+   影集页
+   ========================================================= */
+.gallery{
+  columns:4 250px;column-gap:18px;
+}
+.g-item{
+  break-inside:avoid;margin-bottom:18px;border-radius:var(--r-md);overflow:hidden;
+  position:relative;cursor:pointer;box-shadow:var(--sh-sm);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.g-item:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);}
+.g-item .ph{height:auto;aspect-ratio:var(--ar,4/3);}
+.g-item .g-info{
+  position:absolute;inset:auto 0 0 0;padding:30px 18px 16px;z-index:3;
+  background:linear-gradient(transparent,rgba(20,26,36,.85));
+  transform:translateY(8px);opacity:0;transition:.4s var(--ease);
+}
+.g-item:hover .g-info{transform:translateY(0);opacity:1;}
+.g-info .t{color:#fff;font-weight:700;font-size:15px;}
+.g-info .m{color:rgba(255,255,255,.75);font-size:12px;margin-top:3px;}
+
+/* =========================================================
+   灯箱（影集页）
+   ========================================================= */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,20,28,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:6vw;}
+.lightbox.open{display:flex;animation:fade .3s var(--ease);}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb-ph{width:min(900px,100%);aspect-ratio:4/3;border-radius:var(--r-lg);box-shadow:var(--sh-lg);}
+.lb-ph .ph-name{font-size:26px;}
+.lb-close{position:absolute;top:24px;right:30px;font-size:40px;color:#fff;line-height:1;opacity:.8;transition:.3s;}
+.lb-close:hover{opacity:1;transform:rotate(90deg);}
+.g-item .ph{transition:transform .6s var(--ease);}
+.g-item:hover .ph{transform:scale(1.04);}

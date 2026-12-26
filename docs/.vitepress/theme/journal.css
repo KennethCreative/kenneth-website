@@ -1,0 +1,43 @@
+/* =========================================================
+   碎片 / 关于 通用双列
+   ========================================================= */
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:start;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 32px;box-shadow:var(--sh-sm);transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;}
+.panel:hover{transform:translateY(-5px);border-color:rgba(255,122,69,.4);box-shadow:var(--sh-md);}
+.panel h3{margin-bottom:6px;font-size:19px;}
+.panel .hint{color:var(--ink-3);font-size:13px;margin-bottom:20px;}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:30px;}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line);}
+.tl-item{position:relative;padding-bottom:26px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:"";position:absolute;left:-30px;top:5px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:3px solid var(--orange);
+}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:700;}
+.tl-item h4{font-size:16px;margin:6px 0 6px;font-weight:700;}
+.tl-item p{color:var(--ink-2);font-size:14px;margin:0;}
+.tl-item .go{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12.5px;font-weight:600;color:var(--ink-3);font-family:var(--mono);}
+.tl-item .go svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
+
+/* Now 卡 */
+.now-card{background:linear-gradient(150deg,var(--navy),var(--navy-soft));color:#fff;border-radius:var(--r-lg);padding:30px 30px 26px;position:relative;overflow:hidden;box-shadow:var(--sh-md);}
+.now-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.4),transparent 70%);}
+.now-card h3{color:#fff;font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:9px;}
+.now-card h3 .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(59,178,115,.3);animation:pulse 2s infinite;}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(59,178,115,.08);}}
+.now-row{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;}
+.now-row:first-of-type{border-top:none;}
+.now-row .k{flex:0 0 34px;font-weight:800;color:var(--orange);}
+.now-row .v{color:rgba(255,255,255,.82);}
+
+/* 标签云 */
+.tagcloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}
+.tagcloud a{
+  font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;
+  background:var(--page);color:var(--ink-2);border:1px solid var(--line);
+  transition:.3s var(--ease);
+}
+.tagcloud a:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px);}

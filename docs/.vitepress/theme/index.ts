@@ -1,16 +1,14 @@
-import DefaultTheme from 'vitepress/theme'
-import AboutMe from '../../about/AboutMe.vue'
-import ProjectGrid from '../../projects/ProjectGrid.vue'
-import HomePage from '../../HomePage.vue'
+import type {Theme} from 'vitepress'
 import Layout from './Layout.vue'
-import './custom.css'
+import './base.css'
+import './layout.css'
+import './home.css'
+import './works.css'
+import './gallery.css'
+import './journal.css'
+import './about.css'
+import './responsive.css'
 
 export default {
-    extends: DefaultTheme,
-    Layout,
-    enhanceApp({app}) {
-        app.component('AboutMe', AboutMe)
-        app.component('ProjectGrid', ProjectGrid)
-        app.component('HomePage', HomePage)
-    },
-}
+    Layout
+} satisfies Theme
