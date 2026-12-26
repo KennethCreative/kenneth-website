@@ -1,3 +1,7 @@
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <template>
   <section class="subhero">
     <div class="wrap">
@@ -38,7 +42,7 @@
               <div class="tl-date">2026.10</div>
               <h4>把通勤路上的光拍了下来</h4>
               <p>连着两周早起，才发现同一条街在清晨和黄昏完全是两张脸。</p>
-              <a class="go" href="/gallery/">看看影集 →</a>
+              <a class="go" :href="withBase('/gallery/')">看看影集 →</a>
             </div>
             <div class="tl-item" data-cat="note">
               <div class="tl-date">2026.09</div>

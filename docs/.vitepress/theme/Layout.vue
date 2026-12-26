@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {computed, onMounted, watch, nextTick} from 'vue'
-import {useRoute} from 'vitepress'
+import {computed, onMounted, watch, nextTick, ref} from 'vue'
+import {useRoute, withBase} from 'vitepress'
 
 const route = useRoute()
 
@@ -9,6 +9,23 @@ const activePage = computed(() => {
   if (!p || p === 'index') return 'home'
   return p
 })
+
+/* =========================================================
+   导航项（统一管理，桌面/移动菜单共用）
+   ========================================================= */
+const NAV_ITEMS = [
+  {key: 'home', label: '首页', path: '/home/'},
+  {key: 'works', label: '作品', path: '/works/'},
+  {key: 'gallery', label: '影集', path: '/gallery/'},
+  {key: 'journal', label: '碎片', path: '/journal/'},
+  {key: 'about', label: '关于', path: '/about/'},
+]
+
+const menuOpen = ref(false)
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+}
 
 /* =========================================================
    主题切换（跟随系统 / 浅色 / 深色）
@@ -245,7 +262,7 @@ function initMusic() {
   }
 
   const PLAYLIST = [
-    {title: '茶花开了', artist: '王睿卓', src: '/music/王睿卓-茶花开了.mp3', lrc: '/music/茶花开了.lrc'}
+    {title: '茶花开了', artist: '王睿卓', src: withBase('/music/王睿卓-茶花开了.mp3'), lrc: withBase('/music/茶花开了.lrc')}
   ]
 
   const audio = new Audio()
@@ -551,6 +568,7 @@ onMounted(() => {
 watch(
     () => route.path,
     async () => {
+      menuOpen.value = false
       // 离开「关于」页时暂停音乐，避免后台继续播放
       if (activePage.value !== 'about' && musicAudio && !musicAudio.paused) musicAudio.pause()
       await nextTick()
@@ -563,13 +581,12 @@ watch(
 <template>
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a class="brand" href="/home/"><span class="brand-mark">K</span>Kenneth 的技术小站</a>
+      <a class="brand" :href="withBase('/home/')">
+        <img class="brand-mark" :src="withBase('/icon/logo.png')" alt="Kenneth">
+        Kenneth 的技术小站
+      </a>
       <nav class="nav-links">
-        <a href="/home/" :class="{ active: activePage === 'home' }">首页</a>
-        <a href="/works/" :class="{ active: activePage === 'works' }">作品</a>
-        <a href="/gallery/" :class="{ active: activePage === 'gallery' }">影集</a>
-        <a href="/journal/" :class="{ active: activePage === 'journal' }">碎片</a>
-        <a href="/about/" :class="{ active: activePage === 'about' }">关于</a>
+        <a v-for="item in NAV_ITEMS" :key="item.key" :href="withBase(item.path)" :class="{ active: activePage === item.key }">{{ item.label }}</a>
       </nav>
       <div class="nav-actions">
         <a class="icon-btn" href="https://github.com/kennethcreative" target="_blank" aria-label="GitHub">
@@ -584,9 +601,16 @@ watch(
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor" stroke="none"/>
           </svg>
         </button>
+        <button class="burger" id="navBurger" :class="{ open: menuOpen }" :aria-expanded="menuOpen" aria-label="打开菜单" @click="toggleMenu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <div class="mobile-menu" :class="{ open: menuOpen }">
+    <a v-for="item in NAV_ITEMS" :key="item.key" :href="withBase(item.path)" :class="{ active: activePage === item.key }" @click="menuOpen = false">{{ item.label }}</a>
+  </div>
 
   <Content/>
 
@@ -594,7 +618,10 @@ watch(
     <div class="footer-glow"></div>
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="footer-logo" href="/home/"><span class="brand-mark">K</span>Kenneth</a>
+        <a class="footer-logo" :href="withBase('/home/')">
+          <img class="brand-mark" :src="withBase('/icon/logo.png')" alt="Kenneth">
+          Kenneth 的技术小站
+        </a>
         <p class="footer-desc">一个热爱编程也热爱生活的技术小站。<br>记录构建，分享思考，留下路上的光。</p>
         <div class="footer-social">
           <a href="https://github.com/kennethcreative" target="_blank" aria-label="GitHub">
@@ -609,7 +636,7 @@ watch(
                   d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm2.4 2L12 12.5 19.6 7H4.4ZM20 8.2l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.2V19h16V8.2Z"/>
             </svg>
           </a>
-          <a href="/gallery/" aria-label="影集">
+          <a :href="withBase('/gallery/')" aria-label="影集">
             <svg viewBox="0 0 24 24">
               <path
                   d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 11.5L8 13l2.5 3 3.5-4.5L20 18.5V7H5v9.5ZM9 10.5A1.5 1.5 0 1 1 9 7.5a1.5 1.5 0 0 1 0 3Z"/>
@@ -619,16 +646,16 @@ watch(
       </div>
       <div class="footer-col">
         <h4>探索</h4>
-        <a href="/home/">首页</a>
-        <a href="/works/">作品</a>
-        <a href="/gallery/">影集</a>
-        <a href="/about/">关于</a>
+        <a :href="withBase('/home/')">首页</a>
+        <a :href="withBase('/works/')">作品</a>
+        <a :href="withBase('/gallery/')">影集</a>
+        <a :href="withBase('/about/')">关于</a>
       </div>
       <div class="footer-col">
         <h4>项目</h4>
-        <a href="/works/">Nebula 笔记</a>
-        <a href="/works/">Atlas 观测台</a>
-        <a href="/works/">Prism 配色室</a>
+        <a :href="withBase('/works/')">Nebula 笔记</a>
+        <a :href="withBase('/works/')">Atlas 观测台</a>
+        <a :href="withBase('/works/')">Prism 配色室</a>
       </div>
       <div class="footer-col">
         <h4>联系</h4>

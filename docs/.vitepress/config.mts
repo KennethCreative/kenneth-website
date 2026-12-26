@@ -10,6 +10,8 @@ export default defineConfig({
     // 三态主题由自定义脚本管理，禁用 VitePress 默认的主题切换
     appearance: false,
     head: [
+        // 浏览器标签页图标（favicon），href 需带 base 前缀
+        ['link', {rel: 'icon', type: 'image/png', href: '/kenneth-website/icon/favicon.png'}],
         // 提前设置 data-theme，避免首屏闪烁
         [
             'script',

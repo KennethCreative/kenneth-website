@@ -1,3 +1,7 @@
+<script setup>
+import {withBase} from 'vitepress'
+</script>
+
 <template>
   <section class="hero">
     <canvas id="hero-canvas"></canvas>
@@ -11,7 +15,7 @@
         <p class="hero-lead">我是
           Kenneth，把念头一段段编译成能跑起来的东西。这里记录每一次从零到一的构建，也留下路上看见的光。</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="/works/">开始探索 →</a>
+          <a class="btn btn-primary" :href="withBase('/works/')">开始探索 →</a>
           <a class="btn btn-ghost" href="https://github.com/kennethcreative" target="_blank">在 GitHub 找到我</a>
           <a class="btn btn-ghost" href="#writings">看看最近写了啥 ↓</a>
         </div>
@@ -37,7 +41,7 @@
         <div class="orb">
           <div class="orb-core">
             <div>
-              <div class="big">K</div>
+              <div class="big">🚀</div>
               <div class="small">Build · Learn · Repeat</div>
             </div>
           </div>
@@ -77,7 +81,7 @@
             <p>主打「断网也能写」的本地优先笔记应用，用 CRDT 实现多端无冲突同步，冷启动不到一秒。</p>
             <div class="tags"><span class="tag">Tauri</span><span class="tag">Rust</span><span class="tag">React</span>
             </div>
-            <div class="work-foot"><span class="yr">2026</span><a class="link-arrow" href="/works/">了解
+            <div class="work-foot"><span class="yr">2026</span><a class="link-arrow" :href="withBase('/works/')">了解
               <svg viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -103,7 +107,7 @@
             <p>一站式链路追踪与指标告警平台，日处理百亿级 Span，助力故障定位提速 10 倍。</p>
             <div class="tags"><span class="tag">K8s</span><span class="tag">OpenTelemetry</span><span class="tag">ClickHouse</span>
             </div>
-            <div class="work-foot"><span class="yr">2025</span><a class="link-arrow" href="/works/">了解
+            <div class="work-foot"><span class="yr">2025</span><a class="link-arrow" :href="withBase('/works/')">了解
               <svg viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -129,7 +133,7 @@
             <p>面向开发者的无障碍配色工具，实时校验对比度并自动生成符合 WCAG 的色板。</p>
             <div class="tags"><span class="tag">Vue 3</span><span class="tag">WebGL</span><span class="tag">A11y</span>
             </div>
-            <div class="work-foot"><span class="yr">2026</span><a class="link-arrow" href="/works/">了解
+            <div class="work-foot"><span class="yr">2026</span><a class="link-arrow" :href="withBase('/works/')">了解
               <svg viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -156,7 +160,7 @@
             <p>想一眼看懂未来三小时会不会下雨，于是做了这个分钟级降水与云图的可视化天气台。</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span
                 class="tag">ECharts</span></div>
-            <div class="work-foot"><span class="yr">2024</span><a class="link-arrow" href="works.html">了解
+            <div class="work-foot"><span class="yr">2024</span><a class="link-arrow" :href="withBase('/works/')">了解
               <svg viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6"/>
               </svg>
@@ -164,7 +168,8 @@
           </div>
         </article>
       </div>
-      <div style="text-align:center;margin-top:44px;" class="reveal"><a class="btn btn-line" href="/works/">查看全部作品
+      <div style="text-align:center;margin-top:44px;" class="reveal"><a class="btn btn-line"
+                                                                        :href="withBase('/works/')">查看全部作品
         →</a></div>
     </div>
   </section>
@@ -234,7 +239,7 @@
         </div>
         <div style="display:flex;gap:14px;flex-wrap:wrap;">
           <a class="btn btn-primary" href="mailto:2772645119@qq.com">联系我 →</a>
-          <a class="btn btn-ghost" href="/works/">先看看作品</a>
+          <a class="btn btn-ghost" :href="withBase('/works/')">先看看作品</a>
         </div>
       </div>
     </div>

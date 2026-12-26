@@ -1,3 +1,7 @@
+<script setup>
+import {withBase} from 'vitepress'
+</script>
+
 <template>
   <section class="subhero">
     <div class="wrap">
@@ -168,6 +172,11 @@
               <span class="meta"><span class="n">茶花开了</span><span class="a">王睿卓</span></span>
               <span class="t">3:42</span>
             </li>
+<!--            <li class="track active" data-i="1">-->
+<!--              <span class="no">02</span>-->
+<!--              <span class="meta"><span class="n">鸳鸯戏</span><span class="a">邓寓君(等什么君)</span></span>-->
+<!--              <span class="t">3:33</span>-->
+<!--            </li>-->
           </ul>
           <p class="music-tip">再加点歌，只要在 <span class="kbd">docs/public/music/</span> 里放同名的 <span class="kbd">.mp3</span>
             与 <span class="kbd">.lrc</span>，再在脚本顶部歌单里加一条即可。</p>
@@ -210,7 +219,7 @@
         <p>喜欢有想法的人和团队，欢迎聊聊任何有趣的技术与点子。</p>
         <div class="cta-actions">
           <a class="btn btn-white" href="mailto:2772645119@qq.com">联系我 →</a>
-          <a class="btn btn-ghost-w" href="/works/">先看看作品</a>
+          <a class="btn btn-ghost-w" :href="withBase('/works/')">先看看作品</a>
         </div>
       </div>
     </div>
