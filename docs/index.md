@@ -1,9 +1,16 @@
 ---
 title: 首页
-head:
-  - - meta
-    - http-equiv: refresh
-      content: "0;url=/home/"
 ---
 
-<p>正在跳转到 <a href="/home/">首页</a>…</p>
+<script setup>
+import { withBase } from 'vitepress'
+import { onMounted } from 'vue'
+
+const homeUrl = withBase('/home/')
+
+onMounted(() => {
+  window.location.replace(homeUrl)
+})
+</script>
+
+<p>正在跳转到 <a :href="homeUrl">首页</a>…</p>
