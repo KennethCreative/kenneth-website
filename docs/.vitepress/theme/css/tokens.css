@@ -1,0 +1,58 @@
+/* =========================================================
+   Kenneth · 技术小站原型  设计令牌（Design Tokens）
+   配色：深蓝灰 #2B3648 + 暖橙 #FF7A45
+   注意：令牌放在 @layer 之外，保证变量定义拥有最高优先级
+   ========================================================= */
+:root{
+  --navy:        #2B3648;
+  --navy-deep:   #1B2431;
+  --navy-soft:   #34415A;
+  --page:        #F6F7FA;
+  --card:        #FFFFFF;
+  --ink:         #1B2431;
+  --ink-2:       #5B6675;
+  --ink-3:       #8A93A1;
+  --line:        #E6EAF0;
+  --orange:      #FF7A45;
+  --orange-2:    #FF9B6B;
+  --orange-soft: #FFF1EB;
+  --green:       #3BB273;
+  --violet:      #7C6CF0;
+  --cyan:        #37B8C9;
+
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 11px;
+
+  --sh-sm: 0 2px 10px rgba(27,36,49,.05);
+  --sh-md: 0 10px 30px -12px rgba(27,36,49,.18);
+  --sh-lg: 0 26px 60px -24px rgba(27,36,49,.35);
+
+  --maxw: 1180px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --font: "PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono: "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --orange-ink: #C2410C;
+  --nav-bg: rgba(246,247,250,.82);
+  color-scheme: light;
+}
+
+[data-theme="dark"]{
+  color-scheme: dark;
+  --page:        #151A21;
+  --card:        #1E2530;
+  --ink:         #E6EAF1;
+  --ink-2:       #A2ADBD;
+  --ink-3:       #6B7686;
+  --line:        #2C3543;
+  --orange-soft: rgba(255,122,69,.16);
+  --orange-ink:  #FFB08A;
+  --nav-bg:      rgba(21,26,33,.82);
+  --sh-sm: 0 2px 10px rgba(0,0,0,.32);
+  --sh-md: 0 10px 30px -12px rgba(0,0,0,.5);
+  --sh-lg: 0 26px 60px -24px rgba(0,0,0,.6);
+}
+
+[data-theme="dark"] .badge.team{background:rgba(42,143,214,.16);color:#7EC6F2;}
+[data-theme="dark"] .badge.wip{background:rgba(124,108,240,.18);color:#A99BFF;}

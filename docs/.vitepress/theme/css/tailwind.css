@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* 品牌色映射到 Tailwind 工具类（text-brand / bg-brand / border-brand 等） */
+@theme {
+    --color-brand: #FF7A45;
+    --color-brand-deep: #e8662f;
+    --color-ink: #232a35;
+    --color-navy: #2b3648;
+    --color-navy-deep: #141c28;
+    --color-paper: #f6f4ef;
+    --color-paper-dark: #1a212b;
+    --color-line: #e4e0d8;
+    --color-line-dark: #2e3947;
+}

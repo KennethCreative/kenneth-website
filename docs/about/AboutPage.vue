@@ -1,8 +1,35 @@
+<!--将本页的内容分为 3 层-->
+<!--第 1 层：subhero 部分 -->
+<!--第 2 层：关于页 面板/卡片集 部分 -->
+<!--第 3 层：社交链接 部分 -->
 <script setup>
 import {withBase} from 'vitepress'
+import MusicPlayer from '../.vitepress/theme/components/MusicPlayer.vue'
+
+const SKILL_GROUPS = [
+  {t: '语言', skills: ['Python', 'TypeScript', 'Java', 'Rust', 'SQL']},
+  {t: '前端', skills: ['Vue 3', 'VitePress', 'Three.js', 'CSS 动效']},
+  {t: '工程', skills: ['Git', 'Docker', 'GitHub Actions', 'Linux']},
+]
+
+const ABOUT_STATS = [
+  {count: '12', suffix: '+', label: '开源与实验项目'},
+  {count: '50', suffix: '+', label: '照片收藏'},
+  {count: '365', suffix: '+', label: '持续折腾的天数'},
+]
+
+const SOCIALS = [
+  {ico: '💬', label: '微信', value: '19113276204', href: ''},
+  {ico: '✉️', label: '邮箱', value: '2772645119@qq.com', href: 'mailto:2772645119@qq.com', target: ''},
+  {ico: '🐙', label: 'GitHub', value: 'kennethcreative', href: 'https://github.com/kennethcreative', target: '_blank'},
+]
+
+const LIFE_CHIPS = ['📷 摄影', '🎧 城市民谣', '☕ 咖啡', '🎮 独立游戏', '🏃 夜跑']
 </script>
 
+
 <template>
+  <!-- subhero 部分 -->
   <section class="subhero">
     <div class="wrap">
       <div class="reveal">
@@ -13,11 +40,12 @@ import {withBase} from 'vitepress'
     </div>
   </section>
 
+  <!-- 关于页 面板/卡片集 部分 -->
   <section style="padding:20px 0 40px;">
     <div class="wrap about-cards">
-      <!-- 引言格：Bento 网格 -->
-      <div class="quote-grid reveal" style="margin-bottom:30px;">
-        <!-- 「照片位」卡片-->
+      <!-- 引言格：Bento 网格（即：Bento 网格布局，一共 5 个网格） -->
+      <div class="quote-grid reveal">
+        <!-- 「照片位」单元格-->
         <div class="quote-cell quote-big">
           <div class="ph ph-c">
             <svg viewBox="0 0 400 500" preserveAspectRatio="none">
@@ -31,19 +59,19 @@ import {withBase} from 'vitepress'
             </div>
           </div>
         </div>
-        <!-- 无名卡片1 -->
+        <!-- 无名单元格1 -->
         <div class="b-cell">
           <div class="b-ic">🛠</div>
           <p>从「我需要」，<br>到「我来做」。</p>
           <p>很多项目都始于自己用工具时的一个小别扭，然后决定动手。</p>
         </div>
-        <!-- 无名卡片2 -->
+        <!-- 无名单元格2 -->
         <div class="b-cell">
           <div class="b-ic">✨</div>
           <p>「把好奇做成东西的过程，<b>本身就很好玩</b>。」</p>
           <div class="b-sign">—— 我的作品观</div>
         </div>
-        <!-- 「视频位」卡片 -->
+        <!-- 「视频位」单元格 -->
         <div class="quote-cell quote-media">
           <div class="ph ph-a">
             <svg viewBox="0 0 400 300" preserveAspectRatio="none">
@@ -56,7 +84,7 @@ import {withBase} from 'vitepress'
             </div>
           </div>
         </div>
-        <!-- 「代码之外」卡片（分割作用） -->
+        <!-- 「代码之外」单元格（分割作用） -->
         <div class="b-cell b-wide">
           <div class="b-ic">🌱</div>
           <div>
@@ -66,143 +94,51 @@ import {withBase} from 'vitepress'
         </div>
       </div>
 
-      <!-- 技能 + 数字 -->
-      <div class="split">
-        <!-- 「技能箱」卡片 -->
-        <div class="panel reveal">
+      <!-- 「技能箱 + 能力数字带」区域 -->
+      <div class="split split--half">
+        <!-- 「技能箱」面板 -->
+        <div class="panel ">
           <h3>技能箱</h3>
           <p class="hint">近期用得最多的工具</p>
-          <div class="skill-group">
-            <div class="t">语言</div>
+          <div v-for="g in SKILL_GROUPS" :key="g.t" class="skill-group">
+            <div class="t">{{ g.t }}</div>
             <div class="chips">
-              <span class="skill">Python</span><span class="skill">TypeScript</span><span class="skill">Java</span><span
-                class="skill">Rust</span><span class="skill">SQL</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="t">前端</div>
-            <div class="chips">
-              <span class="skill">Vue 3</span><span class="skill">VitePress</span><span
-                class="skill">Three.js</span><span class="skill">CSS 动效</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="t">工程</div>
-            <div class="chips">
-              <span class="skill">Git</span><span class="skill">Docker</span><span
-                class="skill">GitHub Actions</span><span class="skill">Linux</span>
+              <span v-for="s in g.skills" :key="s" class="skill">{{ s }}</span>
             </div>
           </div>
         </div>
-        <!-- 「数字」卡片 -->
+        <!-- 能力数字带 -->
         <div class="stats-band reveal" data-count-root>
-          <div class="stat">
-            <div class="n"><span data-count="12">0</span><span class="s">+</span></div>
-            <div class="t">开源与实验项目</div>
-          </div>
-          <div class="stat">
-            <div class="n"><span data-count="50">0</span><span class="s">+</span></div>
-            <div class="t">照片收藏</div>
-          </div>
-          <div class="stat">
-            <div class="n"><span data-count="365">0</span><span class="s">+</span></div>
-            <div class="t">持续折腾的天数</div>
+          <div v-for="s in ABOUT_STATS" :key="s.label" class="stat">
+            <div class="n"><span :data-count="s.count">0</span><span class="s">{{ s.suffix }}</span></div>
+            <div class="t">{{ s.label }}</div>
           </div>
         </div>
       </div>
 
-      <!-- 最近在听 -->
-      <div class="music-wrap reveal">
-        <!-- 「最近在听」卡片 -->
-        <div class="panel music-player" id="player">
-          <div class="music-head">
-            <h3>最近在听</h3>
-            <p class="hint">写代码时的背景音</p>
-          </div>
-          <div class="np">
-            <div class="cover" id="cover">
-              <svg viewBox="0 0 80 80">
-                <circle cx="40" cy="40" r="22" fill="rgba(255,255,255,.18)"/>
-                <circle cx="40" cy="40" r="7" fill="rgba(255,255,255,.55)"/>
-              </svg>
-            </div>
-            <div class="np-meta">
-              <div class="title" id="npTitle">茶花开了</div>
-              <div class="artist" id="npArtist">王睿卓</div>
-            </div>
-            <button class="eq" id="eqBtn" aria-label="播放/暂停"><span></span><span></span><span></span><span></span>
-            </button>
-          </div>
-          <div class="lyrics" id="lyrics">
-            <div class="lrc-line">载入歌词…</div>
-          </div>
-          <div class="bars">
-            <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-            <div class="bar" id="bar">
-              <div class="fill" id="fill"></div>
-              <div class="knob" id="knob"></div>
-            </div>
-          </div>
-          <div class="controls">
-            <button id="prev" aria-label="上一首">
-              <svg viewBox="0 0 24 24">
-                <path d="M18 6v12l-9-6 9-6ZM7 6h2v12H7Z"/>
-              </svg>
-            </button>
-            <button class="play" id="play" aria-label="播放">
-              <svg id="playIcon" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7L8 5Z"/>
-              </svg>
-            </button>
-            <button id="next" aria-label="下一首">
-              <svg viewBox="0 0 24 24">
-                <path d="M6 6l9 6-9 6V6ZM15 6h2v12h-2Z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
+      <!-- 「最近在听」区域 -->
+      <MusicPlayer/>
 
-        <!-- 「歌单」卡片 -->
-        <div class="panel reveal">
-          <h3>歌单</h3>
-          <p class="hint">点一首开始播放</p>
-          <ul class="track-list" id="trackList">
-            <li class="track active" data-i="0">
-              <span class="no">01</span>
-              <span class="meta"><span class="n">茶花开了</span><span class="a">王睿卓</span></span>
-              <span class="t">3:42</span>
-            </li>
-<!--            <li class="track active" data-i="1">-->
-<!--              <span class="no">02</span>-->
-<!--              <span class="meta"><span class="n">鸳鸯戏</span><span class="a">邓寓君(等什么君)</span></span>-->
-<!--              <span class="t">3:33</span>-->
-<!--            </li>-->
-          </ul>
-          <p class="music-tip">再加点歌，只要在 <span class="kbd">docs/public/music/</span> 里放同名的 <span class="kbd">.mp3</span>
-            与 <span class="kbd">.lrc</span>，再在脚本顶部歌单里加一条即可。</p>
-        </div>
-      </div>
-
-      <!-- 社交与生活 -->
-      <div class="split" style="margin-top:30px;">
-        <!-- 「找到我」卡片 -->
+      <!-- 「社交与生活」区域 -->
+      <div class="split split--half">
+        <!-- 「找到我」面板 -->
         <div class="panel reveal">
           <h3>找到我</h3>
           <p class="hint">欢迎聊技术、合作或纯交友</p>
           <ul class="social-list">
-            <li><span class="ico">💬</span>微信<span style="color:var(--ink)">19113276204</span></li>
-            <li><span class="ico">✉️</span>邮箱<a href="mailto:2772645119@qq.com">2772645119@qq.com</a></li>
-            <li><span class="ico">🐙</span>GitHub<a href="https://github.com/kennethcreative" target="_blank">kennethcreative</a>
+            <li v-for="s in SOCIALS" :key="s.label">
+              <span class="ico">{{ s.ico }}</span>{{ s.label }}
+              <a v-if="s.href" :href="s.href" :target="s.target || undefined">{{ s.value }}</a>
+              <span v-else style="color:var(--ink)">{{ s.value }}</span>
             </li>
           </ul>
         </div>
-        <!-- 「生活气」卡片 -->
+        <!-- 「生活气」面板 -->
         <div class="panel reveal">
           <h3>生活气</h3>
           <p class="hint">工作之外的一些坐标</p>
           <div class="chips">
-            <span class="skill">📷 摄影</span><span class="skill">🎧 城市民谣</span><span class="skill">☕ 咖啡</span><span
-              class="skill">🎮 独立游戏</span><span class="skill">🏃 夜跑</span>
+            <span v-for="c in LIFE_CHIPS" :key="c" class="skill">{{ c }}</span>
           </div>
           <p style="margin-top:18px;font-size:14px;color:var(--ink-2);">
             最近在读《设计中的设计》，喜欢的颜色是深蓝灰与暖橙。</p>
@@ -211,7 +147,7 @@ import {withBase} from 'vitepress'
     </div>
   </section>
 
-  <!-- 联系我卡片（Contact to Action） -->
+  <!-- CTA 部分 -->
   <section class="cta">
     <div class="wrap">
       <div class="cta-box reveal">
