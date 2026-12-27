@@ -13,28 +13,24 @@ const STATS = [
 const FEATURED = [
   {
     id: 'NO.01', cat: 'solo', variant: 'ph-a',
-    svg: '<circle cx="330" cy="60" r="90" fill="rgba(255,255,255,.08)"/><circle cx="60" cy="180" r="60" fill="rgba(255,255,255,.06)"/>',
     name: '🛰 Nebula 边缘笔记', title: 'Nebula 边缘笔记',
     desc: '主打「断网也能写」的本地优先笔记应用，用 CRDT 实现多端无冲突同步，冷启动不到一秒。',
     tags: ['Tauri', 'Rust', 'React'], year: '2026', link: '/works/', linkText: '了解',
   },
   {
     id: 'NO.02', cat: 'team', variant: 'ph-c',
-    svg: '<rect x="40" y="40" width="320" height="130" rx="12" fill="rgba(255,255,255,.08)"/><polyline points="60,150 140,100 200,120 300,60" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/>',
     name: '📡 Atlas 观测平台', title: 'Atlas 微服务观测平台',
     desc: '一站式链路追踪与指标告警平台，日处理百亿级 Span，助力故障定位提速 10 倍。',
     tags: ['K8s', 'OpenTelemetry', 'ClickHouse'], year: '2025', link: '/works/', linkText: '了解',
   },
   {
     id: 'NO.03', cat: 'wip', variant: 'ph-d',
-    svg: '<circle cx="120" cy="105" r="55" fill="rgba(255,255,255,.10)"/><circle cx="200" cy="105" r="55" fill="rgba(255,255,255,.14)" fill-opacity=".5"/><circle cx="280" cy="105" r="55" fill="rgba(255,255,255,.10)"/>',
     name: '🔮 Prism 配色实验室', title: 'Prism 配色实验室',
     desc: '面向开发者的无障碍配色工具，实时校验对比度并自动生成符合 WCAG 的色板。',
     tags: ['Vue 3', 'WebGL', 'A11y'], year: '2026', link: '/works/', linkText: '了解',
   },
   {
     id: 'NO.04', cat: 'solo', variant: 'ph-e',
-    svg: '<path d="M0 150 Q 100 90 200 140 T 400 110 V210 H0Z" fill="rgba(255,255,255,.10)"/><path d="M0 175 Q 120 130 240 165 T 400 150 V210 H0Z" fill="rgba(255,255,255,.14)"/><circle cx="315" cy="70" r="22" fill="rgba(255,255,255,.30)"/>',
     name: '🌤 Drift 天气台', title: 'Drift 天气台',
     desc: '想一眼看懂未来三小时会不会下雨，于是做了这个分钟级降水与云图的可视化天气台。',
     tags: ['Python', 'FastAPI', 'ECharts'], year: '2024', link: '/works/', linkText: '了解',

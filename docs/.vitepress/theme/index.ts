@@ -7,6 +7,7 @@ import './css/components.css'
 import './css/home.css'
 import './css/gallery.css'
 import './css/about.css'
+import './css/works-detail.css'
 import './css/responsive.css'
 
 export default {

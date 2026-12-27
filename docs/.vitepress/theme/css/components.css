@@ -216,8 +216,11 @@
   .lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,20,28,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:6vw;}
   .lightbox.open{display:flex;animation:fade .3s var(--ease);}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  .lb-ph{width:min(900px,100%);aspect-ratio:4/3;border-radius:var(--r-lg);box-shadow:var(--sh-lg);}
-  .lb-ph .ph-name{font-size:26px;}
+  .lb-figure{max-width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .lb-img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:var(--r-lg);box-shadow:var(--sh-lg);}
+  .lb-caption{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-align:center;}
+  .lb-name{font-size:17px;font-weight:700;}
+  .lb-dim{font-size:13px;color:rgba(255,255,255,.7);}
   .lb-close{position:absolute;top:24px;right:30px;font-size:40px;color:#fff;line-height:1;opacity:.8;transition:.3s;}
   .lb-close:hover{opacity:1;transform:rotate(90deg);}
 

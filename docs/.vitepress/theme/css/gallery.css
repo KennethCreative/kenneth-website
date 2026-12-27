@@ -3,7 +3,7 @@
    ========================================================= */
 @layer pages{
   .gallery{
-    columns:4 250px;column-gap:18px;
+    columns:3 250px;column-gap:18px;
   }
   .g-item{
     break-inside:avoid;margin-bottom:18px;border-radius:var(--r-md);overflow:hidden;
@@ -11,7 +11,8 @@
     transition:transform .4s var(--ease),box-shadow .4s var(--ease);
   }
   .g-item:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);}
-  .g-item .ph{height:auto;aspect-ratio:var(--ar,4/3);}
+  .g-item .ph{height:auto;display:block;transition:transform .6s var(--ease);}
+  .g-item .ph img{width:100%;height:auto;display:block;}
   .g-item .g-info{
     position:absolute;inset:auto 0 0 0;padding:30px 18px 16px;z-index:3;
     background:linear-gradient(transparent,rgba(20,26,36,.85));
@@ -20,6 +21,5 @@
   .g-item:hover .g-info{transform:translateY(0);opacity:1;}
   .g-info .t{color:#fff;font-weight:700;font-size:15px;}
   .g-info .m{color:rgba(255,255,255,.75);font-size:12px;margin-top:3px;}
-  .g-item .ph{transition:transform .6s var(--ease);}
   .g-item:hover .ph{transform:scale(1.04);}
 }

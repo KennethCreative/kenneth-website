@@ -99,6 +99,7 @@ function load(i: number, autoplay: boolean) {
   }
 }
 
+// 切换播放状态
 function toggle() {
   if (!audio) return
   if (!audio.src) {
@@ -162,11 +163,21 @@ function onEnded() {
   load((current.value + 1) % PLAYLIST.length, true)
 }
 
+function onPlay() {
+  playing.value = true
+}
+
+function onPause() {
+  playing.value = false
+}
+
 onMounted(() => {
   audio = new Audio()
   audio.addEventListener('timeupdate', onTimeUpdate)
   audio.addEventListener('loadedmetadata', onLoadedMetadata)
   audio.addEventListener('ended', onEnded)
+  audio.addEventListener('play', onPlay)
+  audio.addEventListener('pause', onPause)
   document.addEventListener('mousemove', onDocMouseMove)
   document.addEventListener('mouseup', onDocMouseUp)
   load(0, false)
@@ -179,6 +190,8 @@ onBeforeUnmount(() => {
     audio.removeEventListener('timeupdate', onTimeUpdate)
     audio.removeEventListener('loadedmetadata', onLoadedMetadata)
     audio.removeEventListener('ended', onEnded)
+    audio.removeEventListener('play', onPlay)
+    audio.removeEventListener('pause', onPause)
   }
   document.removeEventListener('mousemove', onDocMouseMove)
   document.removeEventListener('mouseup', onDocMouseUp)
@@ -194,6 +207,7 @@ onBeforeUnmount(() => {
         <p class="hint">写代码时的背景音</p>
       </div>
       <div class="np">
+        <!-- 歌曲封面 -->
         <div class="cover" :class="{ spin: playing }">
           <svg viewBox="0 0 80 80">
             <circle cx="40" cy="40" r="22" fill="rgba(255,255,255,.18)"/>

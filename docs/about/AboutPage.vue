@@ -7,8 +7,8 @@ import {withBase} from 'vitepress'
 import MusicPlayer from '../.vitepress/theme/components/MusicPlayer.vue'
 
 const SKILL_GROUPS = [
-  {t: '语言', skills: ['Python', 'TypeScript', 'Java', 'Rust', 'SQL']},
-  {t: '前端', skills: ['Vue 3', 'VitePress', 'Three.js', 'CSS 动效']},
+  {t: '语言', skills: ['Java', 'Python', 'TypeScript', 'Rust', 'SQL']},
+  {t: '前端', skills: ['Vue.js', 'React', 'VitePress', 'Three.js']},
   {t: '工程', skills: ['Git', 'Docker', 'GitHub Actions', 'Linux']},
 ]
 
@@ -21,10 +21,10 @@ const ABOUT_STATS = [
 const SOCIALS = [
   {ico: '💬', label: '微信', value: '19113276204', href: ''},
   {ico: '✉️', label: '邮箱', value: '2772645119@qq.com', href: 'mailto:2772645119@qq.com', target: ''},
-  {ico: '🐙', label: 'GitHub', value: 'kennethcreative', href: 'https://github.com/kennethcreative', target: '_blank'},
+  {ico: '🐙', label: 'GitHub', value: 'KennethCreative', href: 'https://github.com/kennethcreative', target: '_blank'},
 ]
 
-const LIFE_CHIPS = ['📷 摄影', '🎧 城市民谣', '☕ 咖啡', '🎮 独立游戏', '🏃 夜跑']
+const LIFE_CHIPS = ['✒️ 创作', '📷 摄影', '🎧 音乐', '☕ 咖啡', '🎮 游戏', '🏃 夜跑']
 </script>
 
 

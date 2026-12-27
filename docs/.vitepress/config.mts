@@ -1,5 +1,7 @@
 import {defineConfig} from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
+import markdownItFootnote from 'markdown-it-footnote'
+import markdownItTaskLists from 'markdown-it-task-lists'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -21,6 +23,22 @@ export default defineConfig({
         ]
     ],
     themeConfig: {},
+    // 提取 h2/h3 标题到 page.headers，供详情页自动生成目录
+    markdown: {
+        headers: {
+            level: [2, 3]
+        },
+        // 同时支持 [TOC] 与 [[toc]] 两种目录语法
+        toc: {
+            pattern: /^\[\[?toc\]\]?$/i
+        },
+        // 数学公式（LaTeX，走 markdown-it-mathjax3）
+        math: true,
+        config: (md) => {
+            md.use(markdownItFootnote)
+            md.use(markdownItTaskLists)
+        }
+    },
     vite: {
         plugins: [tailwindcss()]
     }

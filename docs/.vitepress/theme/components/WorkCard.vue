@@ -7,7 +7,6 @@ const props = defineProps<{
   id: string
   cat: string
   variant?: string
-  svg?: string
   name: string
   title: string
   desc: string
@@ -35,7 +34,7 @@ const href = computed(() => {
 <template>
   <article class="work-card reveal" :data-cat="cat">
     <!-- 占位符 -->
-    <Placeholder :variant="variant" :svg="svg">
+    <Placeholder :variant="variant">
       <div class="ph-label">
         <div class="ph-tag">Cover</div>
         <div class="ph-name">{{ name }}</div>

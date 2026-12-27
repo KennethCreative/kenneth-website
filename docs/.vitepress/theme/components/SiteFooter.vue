@@ -12,8 +12,8 @@ function scrollToTop() {
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" :href="withBase('/home/')">
-          <img class="brand-mark" :src="withBase('/icon/logo.png')" alt="Kenneth">
-          Kenneth 的技术小站
+          <img class="brand-mark" :src="withBase('/icons/logo.png')" alt="Kenneth">
+          <span class="brand-text">Kenneth 的技术小站</span>
         </a>
         <p class="footer-desc">一个热爱编程也热爱生活的技术小站。<br>记录构建，分享思考，留下路上的光。</p>
         <div class="footer-social">

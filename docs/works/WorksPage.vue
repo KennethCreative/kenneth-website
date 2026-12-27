@@ -5,7 +5,6 @@ interface Work {
   id: string
   cat: 'solo' | 'team' | 'wip'
   variant: string
-  svg: string
   name: string
   title: string
   desc: string
@@ -18,51 +17,45 @@ interface Work {
 const WORKS: Work[] = [
   {
     id: 'NO.01', cat: 'solo', variant: 'ph-a',
-    svg: '<circle cx="330" cy="60" r="90" fill="rgba(255,255,255,.08)"/>',
     name: '🛰 Nebula 边缘笔记', title: 'Nebula 边缘笔记',
     desc: '主打「断网也能写」的本地优先笔记应用，用 CRDT 实现多端无冲突同步，冷启动不到一秒。',
     tags: ['Tauri', 'Rust', 'React', 'CRDT'], year: '2026 · 桌面 / 移动',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/nebula-edge-notes', linkText: '项目详情',
   },
   {
     id: 'NO.02', cat: 'team', variant: 'ph-c',
-    svg: '<polyline points="60,150 140,100 200,120 300,60" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/>',
     name: '📡 Atlas 观测平台', title: 'Atlas 微服务观测平台',
     desc: '一站式链路追踪与指标告警平台，日处理百亿级 Span，助力故障定位提速 10 倍。',
     tags: ['K8s', 'OpenTelemetry', 'ClickHouse', 'Golang'], year: '2025 · Web',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/atlas-observability', linkText: '项目详情',
   },
   {
     id: 'NO.03', cat: 'wip', variant: 'ph-d',
-    svg: '<circle cx="120" cy="105" r="55" fill="rgba(255,255,255,.10)"/><circle cx="280" cy="105" r="55" fill="rgba(255,255,255,.10)"/>',
     name: '🔮 Prism 配色实验室', title: 'Prism 配色实验室',
     desc: '面向开发者的无障碍配色工具，实时校验对比度并自动生成符合 WCAG 的色板。',
     tags: ['Vue 3', 'WebGL', 'A11y'], year: '2026 · Web',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/prism-contrast-lab', linkText: '项目详情',
   },
   {
     id: 'NO.04', cat: 'solo', variant: 'ph-e',
-    svg: '<rect x="70" y="70" width="260" height="70" rx="10" fill="rgba(255,255,255,.10)"/><circle cx="110" cy="105" r="16" fill="rgba(255,255,255,.4)"/>',
     name: '🎛 Drift 终端仪表盘', title: 'Drift 终端仪表盘',
     desc: '在命令行里看系统、部署与日志的实时面板，一个 tmux 就能搭起你的作战室。',
     tags: ['Rust', 'TUI', 'CLI'], year: '2025 · 终端',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/drift-terminal-dashboard', linkText: '项目详情',
   },
   {
     id: 'NO.05', cat: 'team', variant: 'ph-f',
-    svg: '<path d="M0,150 Q100,90 200,130 T400,110" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3"/><path d="M0,180 Q120,120 220,160 T400,150" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3"/>',
     name: '🧪 Pulse 实验平台', title: 'Pulse A/B 实验平台',
     desc: '从分流、埋点到显著性分析的一体化实验平台，让每一次改版都能用数据说话。',
     tags: ['Python', 'ClickHouse', '统计'], year: '2025 · Web',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/pulse-ab-testing', linkText: '项目详情',
   },
   {
     id: 'NO.06', cat: 'solo', variant: 'ph-g',
-    svg: '<polygon points="200,60 260,105 200,150 140,105" fill="rgba(255,255,255,.18)"/><circle cx="200" cy="105" r="30" fill="rgba(255,255,255,.28)"/>',
     name: '🧭 个人知识图谱', title: '个人知识图谱',
     desc: '把散落的笔记连成一张网，用图谱视图找回那些被遗忘的关联与灵感。',
     tags: ['TypeScript', 'D3', '图谱'], year: '2024 · Web',
-    link: '#', linkText: '项目详情',
+    link: '/works/details/personal-knowledge-graph', linkText: '项目详情',
   },
 ]
 </script>

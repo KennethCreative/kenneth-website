@@ -41,4 +41,8 @@
     .b-wide{flex-direction:column;align-items:flex-start;}
     .footer-main{grid-template-columns:1fr;}
   }
+  /* 屏幕宽度小于 420px 隐藏顶部品牌文字 */
+  @media(max-width:420px){
+    .brand .brand-text{display: none}
+  }
 }

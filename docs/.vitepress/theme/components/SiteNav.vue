@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
-import {useRoute, withBase} from 'vitepress'
+import {useData, useRoute, withBase} from 'vitepress'
 import {useTheme} from '../composables/useTheme'
 
 const route = useRoute()
+const {page} = useData()
 const {icon, label, init: initTheme, cycle} = useTheme()
 
 const NAV_ITEMS = [
@@ -15,9 +16,11 @@ const NAV_ITEMS = [
 ]
 
 const activePage = computed(() => {
-  const p = route.path.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '')
-  if (!p || p === 'index') return 'home'
-  return p
+  // relativePath 相对 docs/ 目录（不含 base 前缀），取第一段作为分类
+  const rel = (page.value.relativePath || '').replace(/\.md$/, '')
+  const first = rel.split('/')[0]
+  if (!first || first === 'index') return 'home'
+  return first
 })
 
 const menuOpen = ref(false)
@@ -61,8 +64,8 @@ watch(
     <div class="nav-inner">
       <!-- logo + 品牌标志 -->
       <a class="brand" :href="withBase('/home/')">
-        <img class="brand-mark" :src="withBase('/icon/logo.png')" alt="Kenneth">
-        Kenneth 的技术小站
+        <img class="brand-mark" :src="withBase('/icons/logo.png')" alt="Kenneth">
+        <span class="brand-text">Kenneth 的技术小站</span>
       </a>
       <!-- 导航链接 -->
       <nav class="nav-links">

@@ -19,6 +19,9 @@
   --green:       #3BB273;
   --violet:      #7C6CF0;
   --cyan:        #37B8C9;
+  /* 浅色模式下的表头 */
+  --table-header:     #EEF1F5;
+  --table-header-ink: #3A3F47;
 
   --r-lg: 22px;
   --r-md: 16px;
@@ -52,6 +55,9 @@
   --sh-sm: 0 2px 10px rgba(0,0,0,.32);
   --sh-md: 0 10px 30px -12px rgba(0,0,0,.5);
   --sh-lg: 0 26px 60px -24px rgba(0,0,0,.6);
+  /* 深色模式下的表头 */
+  --table-header:     #2A3038;
+  --table-header-ink: #D5DAE0;
 }
 
 [data-theme="dark"] .badge.team{background:rgba(42,143,214,.16);color:#7EC6F2;}

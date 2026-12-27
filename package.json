@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it-footnote": "^3.0.4",
     "@types/three": "^0.160.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
@@ -14,6 +15,9 @@
     "type-check": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "markdown-it-task-lists": "^2.1.1",
     "three": "^0.160.0"
   }
 }

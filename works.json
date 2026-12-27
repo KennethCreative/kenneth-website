@@ -1,0 +1,32 @@
+[
+  {
+    "name": "🛰 Nebula 边缘笔记", "title": "Nebula 边缘笔记",
+    "desc": "主打「断网也能写」的本地优先笔记应用，用 CRDT 实现多端无冲突同步，冷启动不到一秒。",
+    "tags": ["Tauri", "Rust", "React", "CRDT"], "year": "2026 · 桌面 / 移动"
+  },
+  {
+    "name": "📡 Atlas 观测平台", "title": "Atlas 微服务观测平台",
+    "desc": "一站式链路追踪与指标告警平台，日处理百亿级 Span，助力故障定位提速 10 倍。",
+    "tags": ["K8s", "OpenTelemetry", "ClickHouse", "Golang"], "year": "2025 · Web"
+  },
+  {
+    "name": "🔮 Prism 配色实验室", "title": "Prism 配色实验室",
+    "desc": "面向开发者的无障碍配色工具，实时校验对比度并自动生成符合 WCAG 的色板。",
+    "tags": ["Vue 3", "WebGL", "A11y"], "year": "2026 · Web"
+  },
+  {
+    "name": "🎛 Drift 终端仪表盘", "title": "Drift 终端仪表盘",
+    "desc": "在命令行里看系统、部署与日志的实时面板，一个 tmux 就能搭起你的作战室。",
+    "tags": ["Rust", "TUI", "CLI"], "year": "2025 · 终端"
+  },
+  {
+    "name": "🧪 Pulse 实验平台", "title": "Pulse A/B 实验平台",
+    "desc": "从分流、埋点到显著性分析的一体化实验平台，让每一次改版都能用数据说话。",
+    "tags": ["Python", "ClickHouse", "统计"], "year": "2025 · Web"
+  },
+  {
+    "name": "🧭 个人知识图谱", "title": "个人知识图谱",
+    "desc": "把散落的笔记连成一张网，用图谱视图找回那些被遗忘的关联与灵感。",
+    "tags": ["TypeScript", "D3", "图谱"], "year": "2024 · Web"
+  }
+]
