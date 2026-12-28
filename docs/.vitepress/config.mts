@@ -14,7 +14,7 @@ export default defineConfig({
     appearance: false,
     head: [
         // 浏览器标签页图标（favicon），href 需带 base 前缀
-        ['link', {rel: 'icon', type: 'image/png', href: '/kenneth-website/icon/favicon.png'}],
+        ['link', {rel: 'icon', type: 'image/png', href: '/kenneth-website/icons/favicon.png'}],
         // 提前设置 data-theme，避免首屏闪烁
         [
             'script',

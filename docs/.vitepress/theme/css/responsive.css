@@ -40,6 +40,8 @@
     .cover{width:82px;height:82px;}
     .b-wide{flex-direction:column;align-items:flex-start;}
     .footer-main{grid-template-columns:1fr;}
+    /* 移动端不展示鼠标滑动图标 */
+    .hero-scroll{display: none}
   }
   /* 屏幕宽度小于 420px 隐藏顶部品牌文字 */
   @media(max-width:420px){
