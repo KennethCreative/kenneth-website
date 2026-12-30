@@ -28,6 +28,7 @@
   "include": [
     "docs/**/*.ts",
     "docs/**/*.mts",
-    "docs/**/*.vue"
+    "docs/**/*.vue",
+    "docs/**/*.d.ts"
   ]
 }

@@ -11,7 +11,7 @@ function scrollToTop() {
     <div class="footer-glow"></div>
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="footer-logo" :href="withBase('/home/')">
+        <a class="footer-logo" :href="withBase('/')">
           <img class="brand-mark" :src="withBase('/icons/logo.png')" alt="Kenneth">
           <span class="brand-text">Kenneth 的技术小站</span>
         </a>
@@ -39,7 +39,7 @@ function scrollToTop() {
       </div>
       <div class="footer-col">
         <h4>探索</h4>
-        <a :href="withBase('/home/')">首页</a>
+        <a :href="withBase('/')">首页</a>
         <a :href="withBase('/works/')">作品</a>
         <a :href="withBase('/gallery/')">影集</a>
         <a :href="withBase('/about/')">关于</a>

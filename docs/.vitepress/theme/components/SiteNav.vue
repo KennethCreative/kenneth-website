@@ -8,7 +8,7 @@ const {page} = useData()
 const {icon, label, init: initTheme, cycle} = useTheme()
 
 const NAV_ITEMS = [
-  {key: 'home', label: '首页', path: '/home/'},
+  {key: 'home', label: '首页', path: '/'},
   {key: 'works', label: '作品', path: '/works/'},
   {key: 'gallery', label: '影集', path: '/gallery/'},
   {key: 'journal', label: '碎片', path: '/journal/'},
@@ -63,7 +63,7 @@ watch(
   <header class="nav" id="nav" ref="navEl">
     <div class="nav-inner">
       <!-- logo + 品牌标志 -->
-      <a class="brand" :href="withBase('/home/')">
+      <a class="brand" :href="withBase('/')">
         <img class="brand-mark" :src="withBase('/icons/logo.png')" alt="Kenneth">
         <span class="brand-text">Kenneth 的技术小站</span>
       </a>

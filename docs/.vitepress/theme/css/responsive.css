@@ -7,6 +7,9 @@
     .hero-visual{min-height:340px;order:-1;}
     .hero-stats{gap:30px;}
     .work-grid{grid-template-columns:1fr;}
+    .about-grid,.doing-grid,.beyond-grid{grid-template-columns:1fr;gap:8px;}
+    .about-item,.doing-item,.beyond-item{padding:20px 0 !important;border-right:none !important;border-bottom:1px solid var(--line);}
+    .about-item:last-child,.doing-item:last-child,.beyond-item:last-child{border-bottom:none;}
     .split{grid-template-columns:1fr;}
     .quote-grid{grid-template-columns:1fr;}
     .music-wrap{grid-template-columns:1fr;}

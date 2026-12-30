@@ -1,6 +1,7 @@
 import {defineConfig} from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import markdownItFootnote from 'markdown-it-footnote'
+// @ts-ignore
 import markdownItTaskLists from 'markdown-it-task-lists'
 
 // https://vitepress.dev/reference/site-config

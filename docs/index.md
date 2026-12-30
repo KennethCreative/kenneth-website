@@ -2,4 +2,8 @@
 title: 首页
 ---
 
-正在跳转到 [首页](/home/)…
+<script setup>
+import HomePage from './home/HomePage.vue'
+</script>
+
+<HomePage />

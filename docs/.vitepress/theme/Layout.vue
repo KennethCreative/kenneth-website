@@ -13,10 +13,6 @@ const isWorkDetail = computed(() => frontmatter.value.layout === 'work-detail')
 
 onMounted(() => {
   initPageEffects()
-  // 根路径重定向到首页（原 index.md 的脚本逻辑迁移至此）
-  if (route.path === '/' || route.path === '/kenneth-website/') {
-    window.location.replace(withBase('/home/'))
-  }
 })
 
 watch(
