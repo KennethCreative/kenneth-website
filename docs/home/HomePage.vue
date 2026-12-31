@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
       <div class="section-head reveal">
         <span class="eyebrow">About me</span>
         <h2 class="section-title">你好，我是 Kenneth</h2>
-        <p class="section-sub">成都的软件工程本科生，在一家科技公司做 Java 全栈。很多项目始于自己用工具时的一个小别扭。</p>
+        <p class="section-sub">全栈开发者 × 技术爱好者，在一家科技公司做 Java 全栈。很多项目始于自己用工具时的一个小别扭。</p>
       </div>
       <div class="about-grid">
         <div v-for="a in ABOUT" :key="a.label" class="about-item reveal">
